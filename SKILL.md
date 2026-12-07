@@ -1,6 +1,6 @@
 ---
 name: secret-fixtures
-description: Resolve GitHub secret-scanning alerts caused by fake credential fixtures in tests. Use when a secret-scanning alert points at a test file, when tests need realistic-looking API keys, tokens or PEM blocks, or when a repo needs a scan for literal secret-shaped strings. Covers telling a fake fixture from a real credential, splitting fixtures into runtime concatenations, verifying the suite still passes, and dismissing the alert as "Used in tests".
+description: Resolve GitHub secret-scanning alerts caused by fake credential fixtures in tests. Use when a secret-scanning alert points at a test file, when tests need realistic-looking API keys, tokens or PEM blocks, or when a repo needs a scan for literal secret-shaped strings. Works in Claude Code, Codex, and Gemini CLI as a skill, and in ChatGPT or Gemini chat as a pasted playbook. Covers telling a fake fixture from a real credential, splitting fixtures into runtime concatenations, verifying the suite still passes, and dismissing the alert as "Used in tests".
 ---
 
 # Secret fixtures
@@ -143,6 +143,24 @@ real credential, rotate it first and say so in the dismissal comment.
 
 Both run on Python 3.9+ with no dependencies. Tests live in `tests/`
 and use pytest.
+
+## Using this skill outside Claude Code
+
+The skill is plain Markdown plus two standalone scripts, so it works
+anywhere, not only in Claude Code:
+
+- **Claude Code:** copy this directory to `~/.claude/skills/secret-fixtures/`
+- **Codex:** copy it to `~/.codex/skills/secret-fixtures/`
+- **Gemini CLI:** copy it to `~/.gemini/skills/secret-fixtures/`
+- **ChatGPT / Gemini chat:** paste this file into a Custom GPT's or a
+  Gem's instructions (or attach it to the conversation and say "follow
+  this skill"), then run the scripts in a terminal. The workflow above
+  is written so the model can follow it step by step without any
+  tool-specific features.
+
+No step in the workflow depends on a Claude-only capability: the scan
+and the fix are plain Python, and the dismissal is one click on the
+hosting site.
 
 ## Example: the alert this skill was built from
 

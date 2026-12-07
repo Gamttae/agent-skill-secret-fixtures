@@ -1,7 +1,9 @@
-# claude-skill-secret-fixtures
+# agent-skill-secret-fixtures
 
-A Claude skill for resolving GitHub secret-scanning alerts caused by fake
-credential fixtures in tests — plus the two stdlib-only scripts it runs on.
+A portable agent skill for resolving GitHub secret-scanning alerts caused
+by fake credential fixtures in tests — plus the two stdlib-only scripts it
+runs on. It works in Claude Code, Codex, and Gemini CLI as a skill, and in
+ChatGPT or Gemini chat as a pasted playbook.
 
 Test suites need realistic-looking credentials to prove a detector works,
 and hosting secret scanners cannot tell a fixture from a leaked key. This
@@ -9,12 +11,21 @@ skill keeps the exact same runtime values in tests while removing every
 literal secret-shaped string from the repo, so the alerts stop and the
 tests keep passing.
 
-## Install as a Claude skill
+## Install
 
 ```bash
-git clone https://github.com/Gamttae/claude-skill-secret-fixtures.git
-cp -r claude-skill-secret-fixtures ~/.claude/skills/secret-fixtures
+git clone https://github.com/Gamttae/agent-skill-secret-fixtures.git
 ```
+
+Then copy the directory into your agent's skills folder (same `SKILL.md`
+format works in all of them):
+
+| Tool | Skills folder |
+| --- | --- |
+| Claude Code | `~/.claude/skills/secret-fixtures` |
+| Codex | `~/.codex/skills/secret-fixtures` |
+| Gemini CLI | `~/.gemini/skills/secret-fixtures` |
+| ChatGPT / Gemini chat | paste `SKILL.md` into a Custom GPT's or Gem's instructions, or attach it and say "follow this skill" |
 
 Or copy the directory into any skills folder your Claude setup reads.
 `SKILL.md` at the repo root is the skill; `scripts/` holds its tools.
